@@ -12,6 +12,7 @@ internal class Program
             Console.WriteLine("1 - Добавить уровень");
             Console.WriteLine("2 - Удалить уровень");
             Console.WriteLine("3 - Изменить уровень");
+            Console.WriteLine("4 - выйти");
             Console.Write("Выберите пункт: ");
 
             var choice = Console.ReadLine();
@@ -27,6 +28,10 @@ internal class Program
             else if (choice == "3")
             {
                 EditLevel();
+            }
+            else if (choice == "4")
+            {
+                break;
             }
         }
     }

@@ -4,7 +4,9 @@
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            
+            // от ветки девелоп создать future branch и потом писать тесты 
+
         }
     }
 }

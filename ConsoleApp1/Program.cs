@@ -81,7 +81,13 @@ internal class Program
 
         while (true)
         {
-            Console.WriteLine(level);
+            for (var i = level.Height - 1; i >= 0; i--)
+            {
+                for (var j = 0; j < level.Width; j++)
+                    Console.Write(level.GetCell(j, i));
+
+                Console.WriteLine();
+            }
 
             Console.Write("Введите x: ");
             int x = int.Parse(Console.ReadLine()!);

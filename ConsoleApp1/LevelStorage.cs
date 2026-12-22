@@ -15,7 +15,19 @@ public class LevelStorage
     {
         Directory.CreateDirectory(levelsDirectory);
 
-        File.WriteAllText(GetPath(level.Name), level.ToString());
+        var text = "";
+
+        for (var y = level.Height - 1; y >= 0; y--)
+        {
+            for (var x = 0; x < level.Width; x++)
+            {
+                text += level.GetCell(x, y);
+            }
+
+            text += Environment.NewLine;
+        }
+
+        File.WriteAllText(GetPath(level.Name), text);
     }
 
     public Level Load(string name)

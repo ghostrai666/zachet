@@ -1,0 +1,54 @@
+namespace ConsoleApp1;
+
+public class LevelStorage
+{
+    private readonly string levelsDirectory;
+
+
+    public LevelStorage(string rootDirectory)
+    {
+        levelsDirectory = Path.Combine(rootDirectory, "levels");
+    }
+
+
+    public void Save(Level level)
+    {
+        Directory.CreateDirectory(levelsDirectory);
+
+        File.WriteAllText(GetPath(level.Name), level.ToString());
+    }
+
+    public Level Load(string name)
+    {
+        var lines = File.ReadAllLines(GetPath(name));
+        var level = new Level(name, lines[0].Length, lines.Length);
+
+        for (var y = 0; y < level.Height; y++)
+        {
+            for (var x = 0; x < level.Width; x++)
+            {
+                level.SetCell(x, level.Height - 1 - y, lines[y][x]);
+            }
+        }
+
+        return level;
+    }
+
+    public void Delete(string name)
+    {
+        File.Delete(GetPath(name));
+    }
+
+    public string[] GetNames()
+    {
+        if (!Directory.Exists(levelsDirectory))
+            return [];
+
+        return Directory.GetFiles(levelsDirectory, "*.txt")
+            .Select(file => Path.GetFileNameWithoutExtension(file)!)
+            .OrderBy(name => name)
+            .ToArray();
+    }
+
+    private string GetPath(string name) => Path.Combine(levelsDirectory, name + ".txt");
+}

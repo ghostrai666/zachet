@@ -4,12 +4,24 @@ public class LevelStorage
 {
     private readonly string levelsDirectory;
 
+    public List<Level> Levels = new();
 
     public LevelStorage(string rootDirectory)
     {
         levelsDirectory = Path.Combine(rootDirectory, "levels");
-    }
 
+        if (Directory.Exists(levelsDirectory))
+        {
+            var files = Directory.GetFiles(levelsDirectory, "*.txt");
+
+            foreach (var file in files)
+            {
+                var name = Path.GetFileNameWithoutExtension(file)!;
+
+                Levels.Add(Load(name));
+            }
+        }
+    }
 
     public void Save(Level level)
     {
@@ -49,17 +61,6 @@ public class LevelStorage
     public void Delete(string name)
     {
         File.Delete(GetPath(name));
-    }
-
-    public string[] GetNames()
-    {
-        if (!Directory.Exists(levelsDirectory))
-            return [];
-
-        return Directory.GetFiles(levelsDirectory, "*.txt")
-            .Select(file => Path.GetFileNameWithoutExtension(file)!)
-            .OrderBy(name => name)
-            .ToArray();
     }
 
     private string GetPath(string name) => Path.Combine(levelsDirectory, name + ".txt");

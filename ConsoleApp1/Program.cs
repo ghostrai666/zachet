@@ -48,36 +48,38 @@ internal class Program
         string name = Console.ReadLine()!;
 
 
-        storage.Save(new Level(name, width, height));
+        var level = new Level(name, width, height);
+
+        storage.Save(level);
+        storage.Levels.Add(level);
 
         Console.WriteLine("Уровень создан");
     }
 
     static void DeleteLevel()
     {
-        var names = storage.GetNames();
-
-        for (var i = 0; i < names.Length; i++)
-            Console.WriteLine($"{i + 1} - {names[i]}");
+        for (var i = 0; i < storage.Levels.Count; i++)
+            Console.WriteLine($"{i + 1} - {storage.Levels[i].Name}");
 
         Console.Write("Введите номер уровня: ");
         int number = int.Parse(Console.ReadLine()!);
 
-        storage.Delete(names[number - 1]);
+        var level = storage.Levels[number - 1];
+
+        storage.Delete(level.Name);
+        storage.Levels.Remove(level);
 
         Console.WriteLine("Уровень удалён");
     }
 
     static void EditLevel()
     {
-        var names = storage.GetNames();
-
-        for (var i = 0; i < names.Length; i++)
-            Console.WriteLine($"{i + 1} - {names[i]}");
+        for (var i = 0; i < storage.Levels.Count; i++)
+            Console.WriteLine($"{i + 1} - {storage.Levels[i].Name}");
 
         Console.Write("Введите номер уровня: ");
         int number = int.Parse(Console.ReadLine()!);
-        var level = storage.Load(names[number - 1]);
+        var level = storage.Levels[number - 1];
 
         while (true)
         {
